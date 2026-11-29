@@ -120,5 +120,16 @@ VALUES (
     );
 SELECT *
 FROM employees,
-    departments 
-DROP TABLE department --to delete a table
+    departments DROP TABLE department --to delete a table
+ALTER TABLE employees
+ADD COLUMN internal_note VARCHAR(500) DEFAULT 'N/A NOT NULL'
+
+SELECT * FROM employees
+ALTER TABLE employees
+RENAME COLUMN internal_note TO hr_note
+ALTER TABLE employees
+DROP COLUMN hr_note
+
+DROP TABLE employees
+
+DROP TABLE departments
